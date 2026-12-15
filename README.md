@@ -1,47 +1,17 @@
-# Index Options Quantitative Research & Strategy Development
+# 指数オプション戦略のバックテスト試作
 
-## Overview
-This project focuses on designing, implementing, and optimizing high-performance algorithmic trading strategies in the **Index Options** market. It includes:
-- **Options Market Data Collection & Analysis**
-- **Volatility Surface Modeling & Option Pricing**
-- **Backtesting of Index Options Trading Strategies**
-- **Risk Management Techniques for Optimal Performance**
-- **Machine Learning for Predictive Option Trading Models**
+SPY の日次価格から、ストラドルがボラティリティで儲かる様子を極端に単純化した計算です。インプライドボラティリティ、Greeks、オプション板は計算していません。
 
-## Features
-### 1. Options Data Collection & Analysis
-- Fetches real-time and historical **options chain data** from an API.
-- Computes **implied volatility, Greeks (Delta, Gamma, Vega, Theta, Rho)**.
-- Visualizes volatility surfaces to detect mispricing.
+## 中身
 
-### 2. Options Trading Strategy Backtester
-- Implements **Delta-neutral strategies (e.g., straddle, strangle, butterfly spreads)**.
-- Backtests strategies with historical market data.
-- Analyzes **PnL, Sharpe Ratio, and Drawdown**.
+- `options_data_collector.py` — 価格系列を取るための短いスクリプト
+- `options_strategy_backtest.py` — `yfinance` で SPY をダウンロードし、絶対リターンをストラドル損益の代理として累積する
 
-### 3. Machine Learning for Options Trading
-- Predicts implied volatility movements using **regression models**.
-- Uses **reinforcement learning** for optimal hedging.
-- Applies **clustering techniques** to identify arbitrage opportunities.
+## 動かし方
 
-### 4. Risk Management & Optimization
-- Implements **dynamic hedging** to mitigate directional risk.
-- Monitors **risk exposure (VaR, expected shortfall, max drawdown)**.
-- Adapts strategy parameters dynamically based on market conditions.
-
-## Installation
-Install the necessary dependencies:
-```sh
-pip install numpy pandas matplotlib seaborn scikit-learn statsmodels yfinance
-```
-
-## Running the Option Market Data Collector
-```sh
-python options_data_collector.py
-```
-
-## Running the Options Strategy Backtester
-```sh
+```bash
+pip install numpy pandas matplotlib yfinance
 python options_strategy_backtest.py
 ```
 
+結果は研究メモであり、取引判断には使えません。
