@@ -1,17 +1,22 @@
-# 指数オプション戦略のバックテスト試作
+# 原資産だけで見るストラドルの代理計算
 
-SPY の日次価格から、ストラドルがボラティリティで儲かる様子を極端に単純化した計算です。インプライドボラティリティ、Greeks、オプション板は計算していません。
+上場オプションの板を取る関数と、日次終値の絶対リターンを複利にする関数です。後者はストラドルの方向（上下どちらでも増える）だけを真似しています。権利行使価格もインプライドボラティリティも使いません。
 
-## 中身
+## 構成
 
-- `options_data_collector.py` — 価格系列を取るための短いスクリプト
-- `options_strategy_backtest.py` — `yfinance` で SPY をダウンロードし、絶対リターンをストラドル損益の代理として累積する
-
-## 動かし方
-
-```bash
-pip install numpy pandas matplotlib yfinance
-python options_strategy_backtest.py
+```
+options/chain.py     満期ごとのコールとプット。import しただけでは通信しない
+options/proxy.py     終値の系列を受け取り、代理の資産曲線を返す
+options/__main__.py  一つのティッカーを表示する
+tests/               絶対リターンの複利
 ```
 
-結果は研究メモであり、取引判断には使えません。
+## 使い方
+
+```bash
+pip install -r requirements.txt
+pytest
+python -m options --ticker SPY --start 2023-01-01 --end 2024-01-01
+```
+
+板が必要なら `options.chain.option_chain("SPY")` を呼んでください。
